@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Calendar - Kisan Mitra</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+    :root {
+    --primary-green: #008447;
+    --dark-green: #005C31;
+    --text-dark: #1F2937;
+    --text-light: #6B7280;
+    --surface: #FFFFFF;
+    --border-color: #E5E7EB;
+
+    /* ▼▼▼ NEW GRADIENTS ▼▼▼ */
+    --bg-gradient: linear-gradient(to top right, #f0fdf4, #e7f7ee);
+    --navbar-gradient: linear-gradient(90deg, #008447 0%, #00914f 100%);
+    --footer-gradient: linear-gradient(90deg, #005C31 0%, #004424 100%);
+    --button-gradient: linear-gradient(45deg, #7ED957, #58b432);
+    --card-gradient: linear-gradient(135deg, #ffffff, #f9fafb);
+    --hero-bg-gradient: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6));
+}
+        body { font-family: 'Poppins', sans-serif; margin: 0; background-image: var(--bg-gradient); color: var(--text-dark); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background-image: var(--navbar-gradient); color: white; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        .footer { text-align: center; padding: 40px 20px; background-image: var(--footer-gradient); color: #E5E7EB; margin-top: 80px; }
+        .calendar-container { background-image: var(--card-gradient); padding: 30px; border-radius: 12px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .navbar-brand { display: flex; align-items: center; text-decoration: none; color: white; }
+        .navbar-logo { height: 45px; margin-right: 15px; }
+        .navbar-title { margin: 0; font-size: 1.25rem; }
+        .page-container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .page-header { text-align: center; margin-bottom: 40px; }
+        .page-title { font-size: 2.5rem; color: var(--primary-green); }
+        .placeholder-text { text-align: center; font-size: 1.2rem; color: var(--text-light); }
+        .navbar-title-container { line-height: 1.2; }
+        .navbar-title { margin: 0; font-size: 1.25rem; }
+        .navbar-subtitle { margin: 0; font-size: 0.8rem; opacity: 0.9; }
+        .navbar-link-button {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 8px 16px;
+        border-radius: 8px;
+        transition: background-color 0.3s ease;
+}
+.navbar-link-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+    </style>
+</head>
+<body>
+
+        <nav class="navbar">
+            <div class="navbar-left">
+                <a href="index.html#app" class="navbar-brand">
+                    <svg class="navbar-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 90 C 40 80, 20 65, 20 40 C 20 15, 50 10, 50 10" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 90 C 60 80, 80 65, 80 40 C 80 15, 50 10, 50 10" fill="none" stroke="#7ED957" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <div class="navbar-title-container">
+                        <h1 class="navbar-title">Kisan Mitra</h1>
+                        <p class="navbar-subtitle">Your Farming Co-Pilot</p>
+                    </div>
+                </a>
+            </div>
+            <div class="navbar-right">
+                <a href="index.html#features" class="navbar-link-button">Features</a>
+                <a href="index.html#how-it-works" class="navbar-link-button">How It Works</a>
+            </div>
+        </nav>
+
+    <div class="page-container">
+        <div class="page-header">
+            <h2 class="page-title">Personalized Crop Calendar</h2>
+        </div>
+        <div class="calendar-container">
+    <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+        <input type="text" id="crop-input" placeholder="Enter your crop (e.g., Rice, Wheat)" style="flex-grow: 1; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color);">
+        <button id="generate-calendar-btn" style="padding: 12px 20px; border: none; background-image: var(--button-gradient); color: white; border-radius: 8px; font-weight: 600;">Generate Calendar</button>
+    </div>
+    <div id="calendar-content">
+        <p class="placeholder-text">
+            Enter a crop to generate a personalized calendar showing the best times for sowing, irrigating, and harvesting based on your location.
+        </p>
+    </div>
+</div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2025 Kisan Mitra | Developed By HEXA CODERS</p>
+    </footer>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const generateCalendarBtn = document.getElementById('generate-calendar-btn');
+        const cropInput = document.getElementById('crop-input');
+        const calendarContent = document.getElementById('calendar-content');
+
+        const generateCalendar = (crop) => {
+            if (!crop) {
+                calendarContent.innerHTML = `<p class="placeholder-text">Please enter a crop name.</p>`;
+                return;
+            }
+            
+            // This is a placeholder. In a real application, you would make an API call here
+            // to get data based on the crop and user's location.
+            // Example API providers include those related to the FAO Crop Calendar or Agromonitoring.
+
+            const calendarData = {
+                'rice': {
+                    sowing: 'June - July',
+                    irrigation: 'July - September',
+                    harvesting: 'October - November'
+                },
+                'wheat': {
+                    sowing: 'October - November',
+                    irrigation: 'November - February',
+                    harvesting: 'March - April'
+                },
+                'sugarcane': {
+                    sowing: 'February - March',
+                    irrigation: 'March - May',
+                    harvesting: 'December - January'
+                }
+            };
+            
+            const lowerCaseCrop = crop.toLowerCase();
+            const data = calendarData[lowerCaseCrop];
+
+            if (data) {
+                calendarContent.innerHTML = `
+                    <h3 style="color: var(--dark-green); text-align: center;">Calendar for ${crop.charAt(0).toUpperCase() + crop.slice(1)}</h3>
+                    <div style="display: flex; flex-direction: column; gap: 20px; padding: 20px;">
+                        <div style="border-left: 3px solid var(--primary-green); padding-left: 15px;">
+                            <h4>Sowing Period</h4>
+                            <p>${data.sowing}</p>
+                        </div>
+                        <div style="border-left: 3px solid var(--primary-green); padding-left: 15px;">
+                            <h4>Irrigation Period</h4>
+                            <p>${data.irrigation}</p>
+                        </div>
+                        <div style="border-left: 3px solid var(--primary-green); padding-left: 15px;">
+                            <h4>Harvesting Period</h4>
+                            <p>${data.harvesting}</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                calendarContent.innerHTML = `<p class="placeholder-text">Sorry, no calendar data found for "${crop}". Please try another crop.</p>`;
+            }
+        };
+
+        generateCalendarBtn.addEventListener('click', () => {
+            generateCalendar(cropInput.value);
+        });
+    });
+</script>
+</body>
+</html>

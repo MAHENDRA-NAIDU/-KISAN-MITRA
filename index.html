@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisan Mitra - AI Farmer Support System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Replace the entire :root section with this --- */
+:root {
+    --primary-green: #008447;
+    --dark-green: #005C31;
+    --text-dark: #1F2937;
+    --text-light: #6B7280;
+    --surface: #FFFFFF;
+    --border-color: #E5E7EB;
+
+    /* ▼▼▼ NEW GRADIENTS ▼▼▼ */
+    --bg-gradient: linear-gradient(to top right, #f0fdf4, #e7f7ee);
+    --navbar-gradient: linear-gradient(90deg, #008447 0%, #00914f 100%);
+    --footer-gradient: linear-gradient(90deg, #005C31 0%, #004424 100%);
+    --button-gradient: linear-gradient(45deg, #7ED957, #58b432);
+    --card-gradient: linear-gradient(135deg, #ffffff, #f9fafb);
+    --hero-bg-gradient: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6));
+}
+
+        /* General App Styling */
+        html { scroll-behavior: smooth; }
+        body {
+          font-family: 'Poppins', 'Inter', sans-serif;
+          margin: 0;
+          background-image: var(--bg-gradient);
+          color: var(--text-dark);
+          overflow-x: hidden;
+        }
+        
+        /* --- INITIAL LANGUAGE MODAL --- */
+        #language-selection-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 2000;
+        }
+        /* --- Find this rule and replace it --- */
+        .language-selection-container {
+            background-color: var(--surface); 
+            padding: 30px 50px 50px 50px; 
+            border-radius: 16px;
+            text-align: center; 
+            max-width: 550px; /* Reduced from 500px to better fit content, but on a smaller modal */
+            width: 60%;
+            animation: fadeIn 0.5s ease-out;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); /* Added shadow */
+        }
+        .language-selection-container h1 { color: var(--primary-green); margin-bottom: 20px; }
+        .language-options-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px;
+        }
+        .language-select-btn {
+            padding: 15px; border: 1px solid var(--border-color); border-radius: 8px;
+            background-color: var(--background); font-size: 1rem; font-weight: 500;
+            cursor: pointer; transition: all 0.3s ease;
+        }
+        /* --- Add these new rules for the chat header --- */
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border-color);
+    background-color: #F9FAFB;
+    border-top-left-radius: 20px; /* Match container radius */
+    border-top-right-radius: 20px; /* Match container radius */
+}
+.chat-header h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--primary-green);
+    font-weight: 600;
+}
+#stop-voice-btn {
+    background-color: #fee2e2;
+    color: #ef4444;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+#stop-voice-btn:hover {
+    background-color: #fecaca;
+}
+        .language-select-btn:hover { background-color: var(--primary-green); color: white; border-color: var(--primary-green); }
+
+        /* --- LOGIN PAGE STYLING --- */
+        #login-page {
+            display: none; /* Hidden initially */
+            justify-content: center; align-items: center; height: 100vh;
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://placehold.co/1920x1080/008447/FFFFFF?text=Kerala+Farm+Background');
+            background-size: cover; background-position: center;
+        }
+        .login-container {
+            background-color: var(--surface); padding: 40px 50px; border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2); text-align: center; max-width: 400px; width: 65%;
+            animation: fadeIn 0.5s ease-out;
+        }
+        .login-logo { width: 80px; height: 80px; margin-bottom: 20px; }
+        .login-container h1 { color: var(--primary-green); margin: 0 0 10px 0; font-weight: 700;}
+        .login-container p { color: var(--text-light); margin-bottom: 30px; }
+        .login-form input {
+            width: 100%; padding: 14px; margin-bottom: 15px; border: 1px solid var(--border-color);
+            border-radius: 8px; box-sizing: border-box; font-family: 'Poppins', sans-serif; transition: all 0.2s ease;
+        }
+        .login-form input:focus { outline: none; border-color: var(--primary-green); box-shadow: 0 0 0 4px rgba(0, 132, 71, 0.2); }
+        .login-btn {
+            width: 100%; padding: 14px; border: none; background-image: var(--button-gradient);color: white;
+            border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(88, 180, 50, 0.4);
+        }
+        .login-btn:hover {
+    transform: translateY(-3px) scale(1.02); /* Added scale */
+    box-shadow: 0 6px 20px rgba(88, 180, 50, 0.5); /* Updated shadow color */
+}
+
+        /* --- MAIN APP STYLING --- */
+        #main-app { display: none; flex-direction: column; }
+
+        /* Navbar Styling */
+        .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-image: var(--navbar-gradient); /* Changed */
+    backdrop-filter: blur(10px);
+    color: white;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    z-index: 100;
+    position: sticky;
+    top: 0;
+    transition: background-color 0.3s ease;
+}
+        .navbar-left, .navbar-right, .navbar-center { display: flex; align-items: center; gap: 15px; }
+        .navbar-brand { display: flex; align-items: center; }
+        .navbar-logo { height: 45px; margin-right: 15px; }
+        .navbar-title-container { line-height: 1.2; }
+        .navbar-title { margin: 0; font-size: 1.25rem; color: var(--surface); font-weight: 600; }
+        .navbar-subtitle { margin: 0; font-size: 0.8rem; color: #E5E7EB; }
+        .navbar-links { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+        .navbar-links a { text-decoration: none; color: var(--surface); font-weight: 500; padding: 8px 12px; border-radius: 8px; transition: all 0.3s ease; }
+        .navbar-links a:hover { background-color: rgba(255,255,255,0.1); transform: translateY(-2px); }
+        .hamburger-btn { display: none; background: none; border: none; font-size: 2rem; color: white; cursor: pointer; }
+        
+        /* Language Dropdown */
+        .language-dropdown { position: relative; }
+        .language-dropdown-btn { background: none; border: 1px solid rgba(255,255,255,0.5); color: white; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-family: 'Poppins', sans-serif; font-weight: 500; width: 100%; }
+        .language-options { display: none; position: absolute; top: 110%; left: 50%; transform: translateX(-50%); background-color: var(--surface); border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); overflow: hidden; z-index: 20;}
+        .language-options button { display: block; width: 100%; padding: 10px 20px; border: none; background: none; text-align: left; cursor: pointer; color: var(--text-dark); }
+        .language-options button:hover { background-color: var(--background); }
+        /* --- NEW SECTIONS --- */
+        section { padding: 80px 20px; }
+        .section-title { text-align: center; font-size: 2.5rem; font-weight: 700; color: var(--primary-green); margin-bottom: 10px; }
+        .section-subtitle { text-align: center; font-size: 1.1rem; color: var(--text-light); margin-bottom: 50px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        /* Hero Section (with Chatbot) */
+        .hero-text {
+    text-align: center;
+    margin-bottom: 30px;
+    color: white;
+}
+.hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+.hero-subtitle {
+    font-size: 1.25rem;
+    margin: 10px 0 0 0;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+    max-width: 600px;
+}
+        #hero {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            min-height: 90vh;
+            background-image: var(--hero-bg-gradient), url('https://placehold.co/1920x1080/005C31/FFFFFF?text=Kerala+Backwaters+Agriculture');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            padding: 40px 20px;
+            .hero-title-container {
+    text-align: center;
+    margin-bottom: 40px;
+    max-width: 800px;
+}
+.hero-title-container h1 {
+    font-size: clamp(2rem, 5vw, 3rem); /* Responsive font size */
+    color: white;
+    margin: 0 0 10px 0;
+    font-weight: 700;
+}
+.hero-title-container p {
+    font-size: clamp(1rem, 2.5vw, 1.15rem); /* Responsive font size */
+    color: white;
+    line-height: 1.6;
+    margin: 0;
+}
+        }
+        .chat-container { width: 100%; max-width: 800px; background-color: var(--surface); border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: flex; flex-direction: column; height: 70vh; }
+        .messages-area { flex-grow: 1; padding: 20px; overflow-y: auto; }
+        .message { padding: 12px 18px; border-radius: 20px; margin-bottom: 12px; max-width: 80%; line-height: 1.6; animation: messageFadeIn 0.4s forwards; opacity: 0; transform: translateY(10px); }
+        .message.user { background-color: var(--primary-green); color: white; align-self: flex-end; border-bottom-right-radius: 5px; }
+        .message.bot { background-color: #F3F4F6; color: var(--text-dark); align-self: flex-start; border-bottom-left-radius: 5px; }
+        .message img { max-width: 100%; border-radius: 15px; margin-top: 10px; }
+        .message .typing-indicator { display: flex; align-items: center; padding: 10px 0; }
+        .typing-indicator span { height: 8px; width: 8px; margin: 0 2px; background-color: #aaa; border-radius: 50%; display: inline-block; animation: bounce 1.4s infinite ease-in-out both; }
+        .typing-indicator span:nth-of-type(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-of-type(2) { animation-delay: -0.16s; }
+        
+        .input-area { display: flex; gap: 10px; padding: 15px; border-top: 1px solid var(--border-color); background-color: #F9FAFB; border-radius: 20px; }
+        .input-area input { flex-grow: 1; padding: 14px; border: 1px solid var(--border-color); border-radius: 25px; font-size: 1rem; font-family: 'Poppins', sans-serif; min-width: 0; }
+        .input-area button { border: none; background-color: var(--primary-green); color: white; border-radius: 50%; width: 50px; height: 50px; cursor: pointer; font-size: 1.5rem; display: flex; justify-content: center; align-items: center; transition: all 0.3s ease; flex-shrink: 0; }
+        .input-area button:hover { background-color: var(--dark-green); transform: scale(1.05); }
+        .input-area button:disabled { background-color: #9E9E9E; cursor: not-allowed; }
+        .input-area button svg { width: 24px; height: 24px; }
+        
+        /* Features Section */
+        #features { background-color: transparent; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .feature-card {
+            background-color: var(--background); text-align: center; padding: 30px;
+            border-radius: 12px; border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        .feature-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .feature-icon { font-size: 3rem; color: var(--primary-green); margin-bottom: 15px; }
+        .feature-card h3 { margin: 0 0 10px 0; font-size: 1.25rem; }
+        .feature-card p { color: var(--text-light); font-size: 0.95rem; }
+        .weather-info { text-align: left; }
+
+        /* How it Works Section */
+        .how-it-works-steps { display: flex; justify-content: space-around; max-width: 1000px; margin: 0 auto; gap: 30px; flex-wrap: wrap; }
+        .step-card { text-align: center; max-width: 250px; }
+        .step-number { font-size: 2.5rem; font-weight: 700; color: var(--light-green); line-height: 1; margin-bottom: 10px; }
+        .step-card h3 { font-size: 1.2rem; color: var(--primary-green); }
+        .step-card p { color: var(--text-light); }
+
+        /* Testimonials Section */
+        #testimonials { background-color: transparent; }
+        .testimonial-card {
+            background-color: var(--surface); padding: 30px; border-radius: 12px;
+            max-width: 600px; margin: 0 auto; text-align: center;
+            border-left: 5px solid; border-image: var(--button-gradient);
+        }
+        .testimonial-text { font-style: italic; color: var(--text-light); margin-bottom: 20px; }
+        .testimonial-author { font-weight: 600; }
+
+        /* Footer */
+        .footer { text-align: center; padding: 40px 20px; background-image: var(--footer-gradient); color: #E5E7EB; }
+        .footer-logo { width: 50px; height: 50px; margin-bottom: 15px; }
+        .footer-text { margin: 10px 0; }
+        .footer-brand { font-weight: 600; }
+
+        /* Modal Styling */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7);
+            display: flex; justify-content: center; align-items: center; z-index: 1000;
+            opacity: 0; visibility: hidden; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.show { opacity: 1; visibility: visible; }
+        .modal-content {
+            background-color: var(--surface); padding: 40px; border-radius: 12px; max-width: 600px;
+            width: 90%; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: scale(0.9); transition: transform 0.3s ease;
+            position: relative;
+        }
+        .modal-overlay.show .modal-content { transform: scale(1); }
+        .modal-close-btn {
+            position: absolute; top: 15px; right: 15px; background: none; border: none;
+            font-size: 2rem; cursor: pointer; color: var(--text-light);
+        }
+        
+        /* Back to Top Button */
+        #back-to-top {
+            position: fixed; bottom: 20px; right: 20px; background-color: var(--primary-green);
+            color: white; border: none; border-radius: 50%; width: 50px; height: 50px;
+            font-size: 1.5rem; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: none; justify-content: center; align-items: center; z-index: 99;
+            opacity: 0; transition: opacity 0.3s, transform 0.3s;
+        }
+        #back-to-top.show { display: flex; opacity: 1; }
+
+        /* Scroll Animations */
+        .hidden { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .visible { opacity: 1; transform: translateY(0); }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes messageFadeIn { to { opacity: 1; transform: translateY(0); } }
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1.0); }
+        }
+        /* PASTE THIS CSS BEFORE YOUR FIRST @media QUERY */
+
+/* --- Hero Section Two-Column Layout --- */
+.hero-main-container {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+    max-width: 1400px; /* Increased max-width for the new layout */
+    align-items: flex-start; /* Aligns items to the top */
+    padding: 0 20px;
+}
+.hero-column-left {
+    flex: 1; /* Takes up available space */
+    min-width: 400px; /* Prevents the chat from getting too squished */
+}
+.hero-column-right {
+    flex: 1; /* Takes up available space */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 70vh; /* Match chat container height */
+    overflow-y: auto; /* Add scroll if content overflows */
+    padding-right: 10px; /* Space for the scrollbar */
+}
+/* Custom scrollbar for the right column */
+.hero-column-right::-webkit-scrollbar {
+  width: 8px;
+}
+.hero-column-right::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+.hero-column-right::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+.hero-column-right::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}
+/* Adjust chat container to not grow unnecessarily */
+.chat-container {
+    max-width: 100%; /* Ensure it doesn't exceed its column */
+}
+
+/* --- Information Hub Styling --- */
+.info-hub-header {
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--dark-green);
+    color: white;
+    text-align: center;
+    margin-bottom: 10px;
+}
+.info-hub-header h2 {
+    margin: 0 0 5px 0;
+    font-size: 1.5rem;
+}
+.info-hub-header p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 0.9rem;
+}
+.info-card {
+    background: var(--card-gradient);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    border: 1px solid var(--border-color);
+}
+.info-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    color: var(--dark-green);
+}
+.info-card-header img {
+    width: 40px;
+    height: 40px;
+}
+.info-card-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+.info-card p {
+    color: var(--text-light);
+    line-height: 1.6;
+    margin: 10px 0 0 0;
+}
+.info-card h4 {
+    margin: 0 0 5px 0;
+    color: var(--text-dark);
+}
+
+/* --- Specific Card Styles --- */
+
+/* Market Prices */
+.market-prices-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+.market-item {
+    background-color: #f9fafb;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+.market-item span {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+.market-item strong {
+    display: block;
+    font-size: 1.2rem;
+    color: var(--primary-green);
+    font-weight: 600;
+}
+.market-item small {
+    font-weight: 400;
+    font-size: 0.8rem;
+}
+
+/* Disease Alert */
+.disease-alert {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+.risk-tag {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: white;
+}
+.risk-tag.high-risk {
+    background-color: #ef4444; /* Red */
+}
+        /* Responsive Design */
+        @media (max-width: 950px) {
+            .navbar {
+                justify-content: space-between;
+                padding: 1rem;
+            }
+            .hero-main-container {
+        flex-direction: column;
+        align-items: center; /* Center the columns when stacked */
+        gap: 40px; /* Increase gap for stacked layout */
+    }
+            .navbar-left, .navbar-right { flex-basis: 0; flex-grow: 1; }
+            .navbar-left { justify-content: flex-start; }
+            
+.navbar-right { 
+    justify-content: flex-end; 
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Add a small gap */
+}
+            .navbar-links { 
+                display: none; flex-direction: column; align-items: flex-start;
+                position: absolute; top: 100%; left: 0; 
+                background-color: #00733c;
+                width: 100%; padding: 1rem; gap: 1rem; 
+            }
+            .navbar-links.active { display: flex; }
+            .hamburger-btn { display: block; }
+        }
+        /* --- Add this new media query at the end of the style block --- */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.2rem; /* Make title slightly smaller on mobile */
+    }
+    #hero {
+        min-height: 90vh; /* Adjust hero section height */
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+    .chat-container {
+        height: 70vh; /* Make chat container slightly smaller */
+        width: 100%;
+    }
+}
+@media (max-width: 1024px){
+    .hero-main-container {
+        flex-direction: column;
+        align-items: stretch; /* Make columns full width */
+    }
+}
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <!-- INITIAL LANGUAGE SELECTION MODAL -->
+    <div id="language-selection-modal">
+        <div class="language-selection-container">
+            <h1 data-i18n-key="lang_select_title">Select Your Language</h1>
+            <p data-i18n-key="lang_select_subtitle">Please choose your preferred language to continue.</p>
+            <div class="language-options-grid">
+                <button class="language-select-btn" data-lang="en">English</button>
+                <button class="language-select-btn" data-lang="hi">हिंदी</button>
+                <button class="language-select-btn" data-lang="ml">മലയാളം</button>
+                <button class="language-select-btn" data-lang="te">తెలుగు</button>
+                <button class="language-select-btn" data-lang="ta">தமிழ்</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div id="login-page">
+        <div class="login-container">
+            <svg class="login-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 90 C 40 80, 20 65, 20 40 C 20 15, 50 10, 50 10" fill="none" stroke="#008447" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 90 C 60 80, 80 65, 80 40 C 80 15, 50 10, 50 10" fill="none" stroke="#7ED957" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h1 id="form-title" data-i18n-key="login_title">Welcome to Kisan Mitra</h1>
+<p id="form-subtitle" data-i18n-key="login_subtitle">Your personal AI farming assistant.</p>
+
+<form id="login-form" class="login-form">
+    <input type="email" id="email-input" data-i18n-placeholder="login_email_placeholder" placeholder="Email or Phone Number" required>
+    <input type="password" id="password-input" data-i18n-placeholder="login_password_placeholder" placeholder="Password" required>
+    <button type="button" id="login-btn" class="login-btn" data-i18n-key="login_btn_text">Login</button>
+    <button type="button" id="guest-login-btn" class="login-btn" style="background-image: var(--card-gradient); color: var(--text-dark); margin-top: 15px;">Sign in as Guest</button>
+</form>
+
+<form id="signup-form" class="login-form" style="display: none;">
+    <input type="text" id="signup-name" placeholder="Full Name" required>
+    <input type="email" id="signup-email" placeholder="Email Address" required>
+    <input type="password" id="signup-password" placeholder="Create Password" required>
+    <button type="button" id="signup-btn" class="login-btn">Create Account</button>
+</form>
+
+<p id="toggle-form-text" style="margin-top: 20px; color: var(--text-light);">
+    Don't have an account? <a href="#" id="show-signup-link" style="color: var(--primary-green); font-weight: 600;">Sign Up</a>
+</p>
+        </div>
+    </div>
+    
+    <!-- MAIN APP -->
+    <div id="main-app">
+        <nav class="navbar">
+          <div class="navbar-left">
+            <div class="navbar-brand">
+             <svg class="navbar-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 90 C 40 80, 20 65, 20 40 C 20 15, 50 10, 50 10" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 90 C 60 80, 80 65, 80 40 C 80 15, 50 10, 50 10" fill="none" stroke="#7ED957" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="navbar-title-container">
+                <h1 class="navbar-title" data-i18n-key="app_title">Kisan Mitra</h1>
+                <p class="navbar-subtitle" data-i18n-key="app_subtitle">Your Farming Co-Pilot</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="navbar-right">
+            <div class="navbar-center language-dropdown">
+              <button class="language-dropdown-btn" id="lang-dropdown-btn" data-i18n-key="lang_btn">Language</button>
+              <div class="language-options" id="lang-options">
+                  <button data-lang="en">English</button>
+                  <button data-lang="hi">हिंदी</button>
+                  <button data-lang="ml">മലയാളം</button>
+                  <button data-lang="te">తెలుగు</button>
+                  <button data-lang="ta">தமிழ்</button>
+              </div>
+          </div>
+            <div class="navbar-links" id="navbar-links">
+                <a href="#hero" data-i18n-key="nav_ai_chat">AI Chat</a>
+                <a href="#features" data-i18n-key="nav_features">Features</a>
+                <a href="#how-it-works" data-i18n-key="nav_how_it_works">How It Works</a>
+                <a href="#testimonials" data-i18n-key="nav_testimonials">Testimonials</a>
+            </div>
+            <button class="hamburger-btn" id="hamburger-btn">☰</button>
+          </div>
+        </nav>
+        
+        <main>
+            <!-- Hero Section with Chat -->
+            <section id="hero">
+                <div class="hero-title-container">
+        <h1>AI-Powered Farming Advisory</h1>
+        <p>Your guide to smarter, more efficient farming. Ask anything or explore our information hub.</p>
+    </div>
+    <div class="hero-main-container">
+        
+        <div class="hero-column-left">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h3>AI Krishi Mitra Assistant</h3>
+                    <button id="stop-voice-btn" title="Stop voice">🔊 Stop</button>
+                </div>
+                <div class="messages-area" id="messages-area"></div>
+                <div class="input-area">
+    <input type="text" id="chat-input" data-i18n-placeholder="chat_placeholder" placeholder="Ask about a crop or upload an image...">
+    <button id="camera-btn" title="Open Camera">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 10.5C10.62 10.5 9.5 11.62 9.5 13C9.5 14.38 10.62 15.5 12 15.5C13.38 15.5 14.5 14.38 14.5 13C14.5 11.62 13.38 10.5 12 10.5ZM5 8V6H19V8H5ZM20 4H18C17.45 4 17 4.45 17 5V6H7V5C7 4.45 6.55 4 6 4H4C3.45 4 3 4.45 3 5V19C3 19.55 3.45 20 4 20H20C20.55 20 21 19.55 21 19V5C21 4.45 20.55 4 20 4ZM12 18C9.24 18 7 15.76 7 13C7 10.24 9.24 8 12 8C14.76 8 17 10.24 17 13C17 15.76 14.76 18 12 18Z" fill="currentColor"/>
+        </svg>
+    </button>
+    <button id="image-btn" title="Upload Image">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 19V5C21 3.9 20.1 3 19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19ZM8.5 13.5L11 16.5L14.5 12L19 18H5L8.5 13.5Z" fill="currentColor"/></svg>
+    </button>
+    <input type="file" id="image-upload-input" accept="image/*" style="display: none;">
+    <button id="voice-btn" title="Ask with voice"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C10.34 2 9 3.34 9 5V11C9 12.66 10.34 14 12 14C13.66 14 15 12.66 15 11V5C15 3.34 13.66 2 12 2ZM19 11C19 14.87 15.87 18 12 18C8.13 18 5 14.87 5 11H7C7 14.41 9.59 17 13 17V21H11V23H13H15V21H13V17C16.41 17 19 14.41 19 11Z" fill="currentColor"/></svg></button>
+    <button id="send-btn" title="Send message">➤</button>
+</div>
+            </div>
+        </div>
+
+        <div class="hero-column-right">
+            <div class="info-hub-header">
+                <h2>Farming Information Hub</h2>
+                <p>Essential knowledge for modern farmers</p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-header">
+                    <img src="https://img.icons8.com/plasticine/100/price-tag.png" alt="Market Price Icon">
+                    <h3>Market Prices</h3>
+                </div>
+                <div class="market-prices-grid" id="market-prices-grid">
+                    <div class="market-item">
+                        <span>Rice</span>
+                        <strong>₹2,150 <small>/ quintal</small></strong>
+                    </div>
+                    <div class="market-item">
+                        <span>Wheat</span>
+                        <strong>₹2,050 <small>/ quintal</small></strong>
+                    </div>
+                    <div class="market-item">
+                        <span>Sugarcane</span>
+                        <strong>₹3,500 <small>/ ton</small></strong>
+                    </div>
+                    <div class="market-item">
+                        <span>Cotton</span>
+                        <strong>₹6,200 <small>/ quintal</small></strong>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-card">
+                 <div class="info-card-header">
+                    <img src="https://img.icons8.com/plasticine/100/virus.png" alt="Disease Alert Icon">
+                    <h3>Disease Alert</h3>
+                </div>
+                <div class="disease-alert">
+                    <h4>Leaf Blight Warning</h4>
+                    <span class="risk-tag high-risk">High Risk</span>
+                </div>
+                <p>High humidity levels may cause leaf blight in rice crops. Apply preventive fungicide spray.</p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-header">
+                    <img src="https://img.icons8.com/plasticine/100/person-male.png" alt="Expert Advice Icon">
+                    <h3>Expert Advice</h3>
+                </div>
+                <h4>Today's Recommendation</h4>
+                <p>Focus on soil preparation for the upcoming season. Check soil moisture levels and consider organic fertilizer application.</p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-header">
+                    <img src="https://img.icons8.com/plasticine/100/grasshopper.png" alt="Pest Control Icon">
+                    <h3>Pest Control</h3>
+                </div>
+                <select id="pest-select">
+                    <option value="">Select a Pest</option>
+                    <option value="aphids">Aphids</option>
+                    <option value="whiteflies">Whiteflies</option>
+                    <option value="armyworm">Armyworm</option>
+                </select>
+                <div id="pest-info-container">
+                    <p>Select a pest to learn about it and its control methods.</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-header">
+                    <img src="https://img.icons8.com/plasticine/100/soil.png" alt="Soil Health Icon">
+                    <h3>Soil Health</h3>
+                </div>
+                <p id="soil-health-info">Loading soil data...</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+            <!-- All other sections remain the same -->
+            <section id="features">
+                <h2 class="section-title" data-i18n-key="features_title">All-in-One Farming Toolkit</h2>
+                <p class="section-subtitle" data-i18n-key="features_subtitle">From weather forecasts to government schemes, get all the information you need in one place.</p>
+                <div class="features-grid">
+    <a href="weather.html" style="text-decoration: none;">
+        <div class="feature-card">
+            <div class="feature-icon">🌦️</div>
+            <h3 data-i18n-key="modal_weather_title">Live Weather Forecast</h3>
+            <p data-i18n-key="modal_weather_body_short">Get real-time weather updates for your location to plan your activities.</p>
+        </div>
+    </a>
+
+    <a href="calendar.html" style="text-decoration: none;">
+        <div class="feature-card">
+             <div class="feature-icon">📅</div>
+            <h3 data-i18n-key="modal_calendar_title">Crop Calendar</h3>
+            <p data-i18n-key="modal_calendar_body_short">Get personalized sowing and harvesting schedules for your location and crop.</p>
+        </div>
+    </a>
+
+    <a href="community.html" style="text-decoration: none;">
+        <div class="feature-card">
+             <div class="feature-icon">👥</div>
+            <h3 data-i18n-key="modal_community_title">Community Support</h3>
+            <p data-i18n-key="modal_community_body_short">Connect with fellow farmers and experts to share knowledge and solve problems.</p>
+        </div>
+    </a>
+
+    <a href="schemes.html" style="text-decoration: none;">
+        <div class="feature-card">
+            <div class="feature-icon">🏛️</div>
+            <h3 data-i18n-key="modal_schemes_title">Government Schemes</h3>
+            <p data-i18n-key="modal_schemes_body_short">Stay updated on the latest government subsidies, loans, and support programs.</p>
+        </div>
+    </a>
+</div>
+            </section>
+            
+            <section id="how-it-works">
+                <h2 class="section-title" data-i18n-key="how_it_works_title">Simple Steps to Smart Farming</h2>
+                <div class="how-it-works-steps">
+                    <div class="step-card">
+                        <div class="step-number">01</div>
+                        <h3 data-i18n-key="step1_title">Ask or Upload</h3>
+                        <p data-i18n-key="step1_body">Type a query, speak, or upload an image of your crop.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">02</div>
+                        <h3 data-i18n-key="step2_title">Get Instant AI Advice</h3>
+                        <p data-i18n-key="step2_body">Our powerful AI analyzes your input and provides actionable answers.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">03</div>
+                        <h3 data-i18n-key="step3_title">Listen and Learn</h3>
+                        <p data-i18n-key="step3_body">Hear the response spoken aloud, making information accessible to everyone.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="testimonials">
+                <h2 class="section-title" data-i18n-key="testimonials_title">Trusted by Farmers</h2>
+                <div class="testimonial-card">
+                    <p class="testimonial-text" data-i18n-key="testimonial1_text">"Kisan Mitra's image analysis identified leaf blight on my paddy crop instantly. Saved my harvest!"</p>
+                    <p class="testimonial-author" data-i18n-key="testimonial1_author">- A. Varghese, Kerala</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <svg class="footer-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 90 C 40 80, 20 65, 20 40 C 20 15, 50 10, 50 10" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 90 C 60 80, 80 65, 80 40 C 80 15, 50 10, 50 10" fill="none" stroke="#7ED957" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p class="footer-text" data-i18n-key="footer_kerala">A Digital Initiative for the Government of Kerala</p>
+            <p class="footer-text">© 2025 Kisan Mitra | <span data-i18n-key="footer_hexa">Developed By</span> <strong class="footer-brand">HEXA CODERS</strong></p>
+        </footer>
+    </div>
+    
+    <!-- MODALS -->
+    <div id="feature-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close-btn">&times;</button>
+            <h2 id="modal-title">Feature Title</h2>
+            <p id="modal-body">Feature description goes here.</p>
+        </div>
+    </div>
+    <div id="camera-modal" class="modal-overlay">
+    <div class="modal-content" style="max-width: 800px; padding: 20px;">
+        <button class="modal-close-btn">&times;</button>
+        <h2 style="color: var(--primary-green);">Take a Picture</h2>
+        <video id="camera-stream" width="100%" height="auto" autoplay playsinline></video>
+        <canvas id="camera-canvas" style="display: none;"></canvas>
+        <button id="capture-photo-btn" class="login-btn" style="margin-top: 20px; width: auto; padding: 10px 20px; font-weight: normal;">Capture Photo</button>
+    </div>
+</div>
+    
+    <!-- BACK TO TOP BUTTON -->
+    <button id="back-to-top" title="Go to top">↑</button>
+
+<script>
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- ELEMENTS ---
+        const stopVoiceBtn = document.getElementById('stop-voice-btn');
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const showSignupLink = document.getElementById('show-signup-link');
+        const toggleFormText = document.getElementById('toggle-form-text');
+        const formTitle = document.getElementById('form-title');
+        const formSubtitle = document.getElementById('form-subtitle');
+        const signupBtn = document.getElementById('signup-btn');
+        const langSelectionModal = document.getElementById('language-selection-modal');
+        const loginPage = document.getElementById('login-page');
+        const mainApp = document.getElementById('main-app');
+        const loginBtn = document.getElementById('login-btn');
+        const emailInput = document.getElementById('email-input');
+        const passwordInput = document.getElementById('password-input');
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const navbarLinks = document.getElementById('navbar-links');
+        const langDropdownBtn = document.getElementById('lang-dropdown-btn');
+        const langOptions = document.getElementById('lang-options');
+        const messagesArea = document.getElementById('messages-area');
+        const chatInput = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+        const voiceBtn = document.getElementById('voice-btn');
+        const backToTopBtn = document.getElementById('back-to-top');
+        const featureModal = document.getElementById('feature-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+        const imageBtn = document.getElementById('image-btn');
+        const imageUploadInput = document.getElementById('image-upload-input');
+        const guestLoginBtn = document.getElementById('guest-login-btn');
+
+        if (location.hash === '#app') {
+            langSelectionModal.style.display = 'none';
+            loginPage.style.display = 'none';
+            mainApp.style.display = 'flex';
+            if (!messagesArea.hasChildNodes()) {
+                addMessage('bot', translations[currentLanguage].initial_greeting);
+            }
+        }
+        
+        stopVoiceBtn.addEventListener('click', () => {
+            speechSynthesis.cancel();
+        });
+
+        // --- API KEYS ---
+        const GEMINI_API_KEY = 'AIzaSyBxnNKEj93GH470sJjIFalr3e5cVtZBg78'; // Replace with your key
+        const GEMINI_MODEL_NAME = "gemini-1.5-flash-latest";
+        const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL_NAME}:generateContent?key=${GEMINI_API_KEY}`;
+        // --- NEW API KEYS ---
+        const MARKET_API_KEY = '579b464db66ec23bdd000001cdd3946e44ce4aad7209ff7b23ac571b';
+        const SOIL_API_KEY = '2950021d6b384c3ca927d52b761f44ce'; // Replace with a key from a service like Ambee
+
+        // --- DYNAMIC FARMING HUB FUNCTIONS ---
+
+        // In index.html, replace the entire fetchMarketPrices function
+const fetchMarketPrices = async (lat, lon) => {
+    const marketPricesGrid = document.getElementById('market-prices-grid');
+    marketPricesGrid.innerHTML = '<p>Loading market prices...</p>';
+    
+    // Replace this URL with the actual endpoint from the OGD platform
+    const OGD_API_KEY = '579b464db66ec23bdd000001cdd3946e44ce4aad7209ff7b23ac571b'; 
+    // Example OGD API URL. The actual URL might differ.
+    const url = `https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?api-key=${OGD_API_KEY}&format=json`;
+
+    try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('Market data not available.');
+        const data = await response.json();
+        
+        // Assuming the API returns a 'records' array of market data
+        let prices = data.records;
+        
+        // You might need to filter prices by state or location here
+        
+        if (prices && prices.length > 0) {
+            let htmlContent = '';
+            // Display a few key commodity prices
+            prices.slice(0, 4).forEach(item => { // Displaying first 4 items as an example
+                htmlContent += `
+                    <div class="market-item">
+                        <span>${item.commodity}</span>
+                        <strong>₹${item.modal_price} <small>/ quintal</small></strong>
+                    </div>
+                `;
+            });
+            marketPricesGrid.innerHTML = htmlContent;
+        } else {
+            marketPricesGrid.innerHTML = '<p>Could not load market prices. Please try again later.</p>';
+        }
+
+    } catch (error) {
+        console.error("Error fetching market prices:", error);
+        marketPricesGrid.innerHTML = '<p>Could not load market prices. Please try again later.</p>';
+    }
+};
+
+        // In index.html, replace the entire fetchSoilHealth function
+const fetchSoilHealth = async (lat, lon) => {
+    const soilHealthInfo = document.getElementById('soil-health-info');
+    soilHealthInfo.textContent = 'Loading soil health data...';
+
+    // Replace this URL with your chosen API endpoint and key
+    // This is an example, you must use the actual endpoint and parameters from your API provider
+    const SOIL_API_KEY = '2950021d6b384c3ca927d52b761f44ce'; 
+    const url = `https://api.ambee.com/v1/latest/soil/lat=${lat}/lon=${lon}&apikey=${SOIL_API_KEY}`;
+    
+    try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('Soil data not available.');
+        const data = await response.json();
+        
+        // Extract relevant data from the API response
+        const soilPh = data.data[0].soil_ph;
+        const soilMoisture = data.data[0].soil_moisture;
+        const nutrients = data.data[0].soil_nutrients; // Example property, check your API documentation
+
+        let phStatus = 'unspecified';
+        if (soilPh > 7.5) phStatus = 'alkaline';
+        else if (soilPh >= 6.5) phStatus = 'neutral (ideal)';
+        else phStatus = 'acidic';
+
+        soilHealthInfo.innerHTML = `
+            Your soil pH is **${soilPh}**, which is **${phStatus}**.
+            Moisture levels are **${soilMoisture}%** and nutrients are **${nutrients}**.
+        `;
+
+    } catch (error) {
+        console.error("Error fetching soil health:", error);
+        soilHealthInfo.textContent = 'Could not load soil health data.';
+    }
+};
+
+        const updatePestInfo = (pestName) => {
+            const pestInfoContainer = document.getElementById('pest-info-container');
+            const pests = {
+                'aphids': {
+                    'name': 'Aphids',
+                    'advice': 'Monitor for aphids on young leaves. Introduce ladybugs as a natural predator or use a neem oil spray.',
+                },
+                'whiteflies': {
+                    'name': 'Whiteflies',
+                    'advice': 'Check the underside of leaves for whiteflies. Use yellow sticky traps and horticultural oil spray for control.',
+                },
+                'armyworm': {
+                    'name': 'Armyworm',
+                    'advice': 'Look for chewing damage on leaves. Use a biological pesticide like Bt (Bacillus thuringiensis) to control an outbreak.',
+                }
+            };
+
+            if (pests[pestName]) {
+                pestInfoContainer.innerHTML = `
+                    <h4>${pests[pestName].name}</h4>
+                    <p>${pests[pestName].advice}</p>
+                `;
+            } else {
+                pestInfoContainer.innerHTML = `<p>Select a pest to learn about it and its control methods.</p>`;
+            }
+        };
+        
+        // --- USER LOCATION AND INITIAL DATA LOAD ---
+        const loadDynamicContent = (lat, lon) => {
+            // These functions are called with the user's location
+            fetchMarketPrices(lat, lon); // Pass location to get relevant prices
+            fetchSoilHealth(lat, lon);
+        };
+        
+        // Modify the guestLoginBtn event listener to get location
+        guestLoginBtn.addEventListener('click', () => {
+            loginPage.style.display = 'none';
+            mainApp.style.display = 'flex';
+            location.hash = 'app';
+            addMessage('bot', translations[currentLanguage].initial_greeting);
+            
+            // Get user's location and load dynamic content
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        loadDynamicContent(position.coords.latitude, position.coords.longitude);
+                    },
+                    (error) => {
+                        console.error("Geolocation error:", error);
+                        // Default to Thrissur coordinates if location fails
+                        loadDynamicContent(10.8505, 76.2711);
+                    }
+                );
+            } else {
+                // Default to Thrissur if geolocation is not supported
+                loadDynamicContent(10.8505, 76.2711);
+            }
+        });
+
+        // Add event listener for the pest selection dropdown
+        document.getElementById('pest-select').addEventListener('change', (event) => {
+            updatePestInfo(event.target.value);
+        });
+
+        // --- FULL TRANSLATIONS OBJECT ---
+        const translations = {
+            en: {
+                login_btn_text: "Login",
+                guest_login_btn: "Sign in as Guest",
+                lang_select_title: "Select Your Language", lang_select_subtitle: "Please choose your preferred language to continue.",
+                login_title: "Welcome to Kisan Mitra", login_subtitle: "Your personal AI farming assistant.", login_email_placeholder: "Email or Phone Number", login_password_placeholder: "Password", login_btn_text: "Login",
+                app_title: "Kisan Mitra", app_subtitle: "Your Farming Co-Pilot", lang_btn: "Language",
+                nav_ai_chat: "AI Chat", nav_features: "Features", nav_how_it_works: "How It Works", nav_testimonials: "Testimonials",
+                chat_placeholder: "Ask about a crop or upload an image...", initial_greeting: "Hello! How can I help you? You can ask a question or upload an image for analysis.",
+                features_title: "All-in-One Farming Toolkit", features_subtitle: "From weather forecasts to government schemes, get all the information you need in one place.",
+                how_it_works_title: "Simple Steps to Smart Farming", step1_title: "Ask or Upload", step1_body: "Type a query, speak, or upload an image of your crop.", step2_title: "Get Instant AI Advice", step2_body: "Our powerful AI analyzes your input and provides actionable answers.", step3_title: "Listen and Learn", step3_body: "Hear the response spoken aloud, making information accessible to everyone.",
+                testimonials_title: "Trusted by Farmers", testimonial1_text: "\"Kisan Mitra's image analysis identified leaf blight on my paddy crop instantly. Saved my harvest!\"", testimonial1_author: "- A. Varghese, Kerala",
+                api_error: "Sorry, I'm having trouble connecting. Please check the API key or try again later.",
+                weather_loading: "Loading weather data...",
+                modal_weather_title: "Live Weather Forecast", modal_weather_body: "Get real-time weather updates for your location, including temperature, conditions, and humidity, to help you plan your farming activities.", modal_weather_body_short: "Get real-time weather updates for your location to plan your activities.",
+                modal_calendar_title: "Crop Calendar", modal_calendar_body: "Our smart calendar provides personalized sowing, irrigation, and harvesting schedules based on your crop, location, and local weather patterns.", modal_calendar_body_short: "Get personalized sowing and harvesting schedules for your location and crop.",
+                modal_community_title: "Community Support", modal_community_body: "Connect with a network of experienced farmers and agricultural experts. Ask questions, share your successes, and get trusted advice.", modal_community_body_short: "Connect with fellow farmers and experts to share knowledge and solve problems.",
+                modal_schemes_title: "Government Schemes", modal_schemes_body: "Stay informed about the latest government schemes, subsidies, and financial support available for farmers. We simplify the information so you can easily understand and apply for benefits.", modal_schemes_body_short: "Stay updated on the latest government subsidies, loans, and support programs.",
+                footer_kerala: "A Digital Initiative for the Government of Kerala", footer_hexa: "A Product by"
+            },
+            ml: {
+                login_btn_text: "ലോഗിൻ ചെയ്യുക",
+                guest_login_btn: "അതിഥിയായി പ്രവേശിക്കുക",
+                lang_select_title: "നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക", lang_select_subtitle: "തുടരാൻ ദയവായി നിങ്ങളുടെ ഇഷ്ട ഭാഷ തിരഞ്ഞെടുക്കുക.",
+                login_title: "കിസാൻ മിത്രയിലേക്ക് സ്വാഗതം", login_subtitle: "നിങ്ങളുടെ വ്യക്തിഗത എഐ കാർഷിക സഹായി.", login_email_placeholder: "ഇമെയിൽ അല്ലെങ്കിൽ ഫോൺ നമ്പർ", login_password_placeholder: "പാസ്‌വേഡ്", login_btn_text: "ലോഗിൻ ചെയ്യുക",
+                app_title: "കിസാൻ മിത്ര", app_subtitle: "നിങ്ങളുടെ കാർഷിക സഹ-പൈലറ്റ്", lang_btn: "ഭാഷ",
+                nav_ai_chat: "AI ചാറ്റ്", nav_features: "സവിശേഷതകൾ", nav_how_it_works: "ഇതെങ്ങനെ പ്രവർത്തിക്കുന്നു", nav_testimonials: "അഭിപ്രായങ്ങൾ",
+                chat_placeholder: "ഒരു വിളയെക്കുറിച്ച് ചോദിക്കുക അല്ലെങ്കിൽ ഒരു ചിത്രം അപ്‌ലോഡ് ചെയ്യുക...", initial_greeting: "നമസ്കാരം! ഞാൻ നിങ്ങളെ എങ്ങനെ സഹായിക്കണം? നിങ്ങൾക്ക് ഒരു ചോദ്യം ചോദിക്കാം അല്ലെങ്കിൽ വിശകലനത്തിനായി ഒരു ചിത്രം അപ്‌ലോഡ് ചെയ്യാം.",
+                features_title: "സമഗ്രമായ കാർഷിക ടൂൾകിറ്റ്", features_subtitle: "കാലാവസ്ഥാ പ്രവചനങ്ങൾ മുതൽ സർക്കാർ പദ്ധതികൾ വരെ, നിങ്ങൾക്ക് ആവശ്യമായ എല്ലാ വിവരങ്ങളും ഒരിടത്ത് നേടുക.",
+                how_it_works_title: "സ്മാർട്ട് ഫാമിംഗിലേക്കുള്ള ലളിതമായ വഴികൾ", step1_title: "ചോദിക്കുക അല്ലെങ്കിൽ അപ്‌ലോഡ് ചെയ്യുക", step1_body: "നിങ്ങളുടെ വിളയുടെ ഒരു ചോദ്യം ടൈപ്പ് ചെയ്യുക, സംസാരിക്കുക, അല്ലെങ്കിൽ ഒരു ചിത്രം അപ്‌ലോഡ് ചെയ്യുക.", step2_title: "തൽക്ഷണ AI ഉപദേശം നേടുക", step2_body: "ഞങ്ങളുടെ ശക്തമായ AI നിങ്ങളുടെ ഇൻപുട്ട് വിശകലനം ചെയ്യുകയും പ്രവർത്തനക്ഷമമായ ഉത്തരങ്ങൾ നൽകുകയും ചെയ്യുന്നു.", step3_title: "കേട്ട് പഠിക്കുക", step3_body: "പ്രതികരണം ഉച്ചത്തിൽ കേൾക്കുക, ഇത് എല്ലാവർക്കും വിവരങ്ങൾ ലഭ്യമാക്കുന്നു.",
+                testimonials_title: "കർഷകർ വിശ്വസിക്കുന്ന", testimonial1_text: "\"കിസാൻ മിത്രയുടെ ഇമേജ് വിശകലനം എന്റെ നെൽക്കൃഷിയിലെ ഇലചീയൽ തൽക്ഷണം കണ്ടെത്തി. എന്റെ വിളവെടുപ്പ് രക്ഷിച്ചു!\"", testimonial1_author: "- എ. വർഗീസ്, കേരളം",
+                api_error: "ക്ഷമിക്കണം, എനിക്ക് കണക്റ്റുചെയ്യുന്നതിൽ പ്രശ്നമുണ്ട്. ദയവായി API കീ പരിശോധിക്കുക അല്ലെങ്കിൽ പിന്നീട് വീണ്ടും ശ്രമിക്കുക.",
+                weather_loading: "കാലാവസ്ഥാ ഡാറ്റ ലോഡുചെയ്യുന്നു...",
+                modal_weather_title: "തത്സമയ കാലാവസ്ഥാ പ്രവചനം", modal_weather_body: "നിങ്ങളുടെ കാർഷിക പ്രവർത്തനങ്ങൾ ആസൂത്രണം ചെയ്യാൻ സഹായിക്കുന്നതിന്, താപനില, അവസ്ഥകൾ, ഈർപ്പം എന്നിവ ഉൾപ്പെടെ നിങ്ങളുടെ സ്ഥലത്തെക്കുറിച്ചുള്ള തത്സമയ കാലാവസ്ഥാ അപ്‌ഡേറ്റുകൾ നേടുക.", modal_weather_body_short: "നിങ്ങളുടെ പ്രവർത്തനങ്ങൾ ആസൂത്രണം ചെയ്യുന്നതിന് നിങ്ങളുടെ സ്ഥലത്തെക്കുറിച്ചുള്ള തത്സമയ കാലാവസ്ഥാ അപ്‌ഡേറ്റുകൾ നേടുക.",
+                modal_calendar_title: "വിള കലണ്ടർ", modal_calendar_body: "ഞങ്ങളുടെ സ്മാർട്ട് കലണ്ടർ നിങ്ങളുടെ വിള, സ്ഥലം, പ്രാദേശിക കാലാവസ്ഥാ രീതികൾ എന്നിവ അടിസ്ഥാനമാക്കി വ്യക്തിഗതമാക്കിയ വിത, ജലസേചനം, വിളവെടുപ്പ് ഷെഡ്യൂളുകൾ നൽകുന്നു.", modal_calendar_body_short: "നിങ്ങളുടെ സ്ഥലത്തിനും വിളയ്ക്കും വ്യക്തിഗതമാക്കിയ വിതയ്ക്കൽ, വിളവെടുപ്പ് ഷെഡ്യൂളുകൾ നേടുക.",
+                modal_community_title: "കമ്മ്യൂണിറ്റി പിന്തുണ", modal_community_body: "പരിചയസമ്പന്നരായ കർഷകരുടെയും കാർഷിക വിദഗ്ധരുടെയും ഒരു ശൃംഖലയുമായി ബന്ധപ്പെടുക. ചോദ്യങ്ങൾ ചോദിക്കുക, നിങ്ങളുടെ വിജയങ്ങൾ പങ്കിടുക, വിശ്വസനീയമായ ഉപദേശം നേടുക.", modal_community_body_short: "അറിവ് പങ്കുവെക്കാനും പ്രശ്നങ്ങൾ പരിഹരിക്കാനും സഹ കർഷകരുമായും വിദഗ്ധരുമായും ബന്ധപ്പെടുക.",
+                modal_schemes_title: "സർക്കാർ പദ്ധതികൾ", modal_schemes_body: "കർഷകർക്ക് ലഭ്യമായ ഏറ്റവും പുതിയ സർക്കാർ പദ്ധതികൾ, സബ്‌സിഡികൾ, സാമ്പത്തിക സഹായങ്ങൾ എന്നിവയെക്കുറിച്ച് അറിഞ്ഞിരിക്കുക. നിങ്ങൾക്ക് എളുപ്പത്തിൽ മനസിലാക്കാനും ആനുകൂല്യങ്ങൾക്കായി അപേക്ഷിക്കാനും ഞങ്ങൾ വിവരങ്ങൾ ലളിതമാക്കുന്നു.", modal_schemes_body_short: "ഏറ്റവും പുതിയ സർക്കാർ സബ്‌സിഡികൾ, വായ്പകൾ, പിന്തുണാ പരിപാടികൾ എന്നിവയെക്കുറിച്ച് അപ്‌ഡേറ്റായി തുടരുക.",
+                footer_kerala: "കേരള സർക്കാരിനായുള്ള ഒരു ഡിജിറ്റൽ സംരംഭം", footer_hexa: "ഒരു ഉൽപ്പന്നം"
+            },
+            hi: {
+                login_btn_text: "लॉग इन करें",
+                guest_login_btn: "अतिथि के रूप में लॉग इन करें",
+                lang_select_title: "अपनी भाषा चुनें", lang_select_subtitle: "आगे बढ़ने के लिए कृपया अपनी पसंदीदा भाषा चुनें।",
+                login_title: "किसान मित्र में आपका स्वागत है", login_subtitle: "आपका व्यक्तिगत एआई कृषि सहायक।", login_email_placeholder: "ईमेल या फ़ोन नंबर", login_password_placeholder: "पासवर्ड", login_btn_text: "लॉग इन करें",
+                app_title: "किसान मित्र", app_subtitle: "आपका खेती का सह-पायलट", lang_btn: "भाषा",
+                nav_ai_chat: "एआई चैट", nav_features: "विशेषताएँ", nav_how_it_works: "यह कैसे काम करता है", nav_testimonials: "प्रशंसापत्र",
+                chat_placeholder: "फसल के बारे में पूछें या एक छवि अपलोड करें...", initial_greeting: "नमस्ते! मैं आपकी कैसे मदद कर सकता हूँ? आप एक प्रश्न पूछ सकते हैं या विश्लेषण के लिए एक छवि अपलोड कर सकते हैं।",
+                features_title: "ऑल-इन-वन फार्मिंग टूलकिट", features_subtitle: "मौसम के पूर्वानुमान से लेकर सरकारी योजनाओं तक, अपनी ज़रूरत की सभी जानकारी एक ही स्थान पर प्राप्त करें।",
+                how_it_works_title: "स्मार्ट खेती के सरल चरण", step1_title: "पूछें या अपलोड करें", step1_body: "एक प्रश्न टाइप करें, बोलें, या अपनी फसल की एक छवि अपलोड करें।", step2_title: "तुरंत एआई सलाह प्राप्त करें", step2_body: "हमारा शक्तिशाली एआई आपके इनपुट का विश्लेषण करता है और कार्रवाई योग्य उत्तर प्रदान करता है।", step3_title: "सुनें और सीखें", step3_body: "प्रतिक्रिया को ज़ोर से सुनें, जिससे जानकारी सभी के लिए सुलभ हो जाती है।",
+                testimonials_title: "किसानों द्वारा विश्वसनीय", testimonial1_text: "\"किसान मित्र के छवि विश्लेषण ने मेरी धान की फसल पर पत्ती झुलसा को तुरंत पहचान लिया। मेरी फसल बच गई!\"", testimonial1_author: "- ए. वर्गीस, केरल",
+                api_error: "क्षमा करें, मुझे कनेक्ट करने में समस्या हो रही है। कृपया एपीआई कुंजी जांचें या बाद में पुनः प्रयास करें।",
+                weather_loading: "मौसम डेटा लोड हो रहा है...",
+                modal_weather_title: "लाइव मौसम पूर्वानुमान", modal_weather_body: "अपनी कृषि गतिविधियों की योजना बनाने में मदद के लिए, तापमान, स्थितियों और आर्द्रता सहित अपने स्थान के लिए वास्तविक समय के मौसम अपडेट प्राप्त करें।", modal_weather_body_short: "अपनी गतिविधियों की योजना के लिए अपने स्थान के लिए वास्तविक समय मौसम अपडेट प्राप्त करें।",
+                modal_calendar_title: "फसल कैलेंडर", modal_calendar_body: "हमारा स्मार्ट कैलेंडर आपकी फसल, स्थान और स्थानीय मौसम पैटर्न के आधार पर व्यक्तिगत बुवाई, सिंचाई और कटाई कार्यक्रम प्रदान करता है।", modal_calendar_body_short: "अपने स्थान और फसल के लिए व्यक्तिगत बुवाई और कटाई कार्यक्रम प्राप्त करें।",
+                modal_community_title: "सामुदायिक सहायता", modal_community_body: "अनुभवी किसानों और कृषि विशेषज्ञों के एक नेटवर्क से जुड़ें। प्रश्न पूछें, अपनी सफलताएं साझा करें, और विश्वसनीय सलाह प्राप्त करें।", modal_community_body_short: "ज्ञान साझा करने और समस्याओं को हल करने के लिए साथी किसानों और विशेषज्ञों से जुड़ें।",
+                modal_schemes_title: "सरकारी योजनाएं", modal_schemes_body: "किसानों के लिए उपलब्ध नवीनतम सरकारी योजनाओं, सब्सिडी और वित्तीय सहायता के बारे में सूचित रहें। हम जानकारी को सरल बनाते हैं ताकि आप आसानी से समझ सकें और लाभ के लिए आवेदन कर सकें।", modal_schemes_body_short: "नवीनतम सरकारी सब्सिडी, ऋण और सहायता कार्यक्रमों पर अपडेट रहें।",
+                footer_kerala: "केरल सरकार के लिए एक डिजिटल पहल", footer_hexa: "द्वारा एक उत्पाद"
+            },
+            te: {
+                login_btn_text: "లాగిన్",
+                guest_login_btn: "అతిథిగా లాగిన్ చేయండి",
+                lang_select_title: "మీ భాషను ఎంచుకోండి", lang_select_subtitle: "కొనసాగించడానికి దయచేసి మీకు ఇష్టమైన భాషను ఎంచుకోండి.",
+                login_title: "కిసాన్ మిత్రకు స్వాగతం", login_subtitle: "మీ వ్యక్తిగత AI వ్యవసాయ సహాయకుడు.", login_email_placeholder: "ఇమెయిల్ లేదా ఫోన్ నంబర్", login_password_placeholder: "పాస్వర్డ్", login_btn_text: "లాగిన్",
+                app_title: "కిసాన్ మిత్ర", app_subtitle: "మీ వ్యవసాయ సహ-పైలట్", lang_btn: "భాష",
+                nav_ai_chat: "AI చాట్", nav_features: "ఫీచర్లు", nav_how_it_works: "ఇది ఎలా పనిచేస్తుంది", nav_testimonials: "అభిప్రాయాలు",
+                chat_placeholder: "పంట గురించి అడగండి లేదా చిత్రాన్ని అప్‌లోడ్ చేయండి...", initial_greeting: "నమస్కారం! నేను మీకు ఎలా సహాయపడగలను? మీరు ఒక ప్రశ్న అడగవచ్చు లేదా విశ్లేషణ కోసం ఒక చిత్రాన్ని అప్‌లోడ్ చేయవచ్చు.",
+                features_title: "ఆల్-ఇన్-వన్ ఫార్మింగ్ టూల్‌కిట్", features_subtitle: "వాతావరణ సూచనల నుండి ప్రభుత్వ పథకాల వరకు, మీకు అవసరమైన మొత్తం సమాచారాన్ని ఒకే చోట పొందండి.",
+                how_it_works_title: "స్మార్ట్ ఫార్మింగ్‌కు సులభమైన దశలు", step1_title: "అడగండి లేదా అప్‌లోడ్ చేయండి", step1_body: "ఒక ప్రశ్నను టైప్ చేయండి, మాట్లాడండి, లేదా మీ పంట చిత్రాన్ని అప్‌లోడ్ చేయండి.", step2_title: "తక్షణ AI సలహా పొందండి", step2_body: "మా శక్తివంతమైన AI మీ ఇన్‌పుట్‌ను విశ్లేషించి, చర్య తీసుకోదగిన సమాధానాలను అందిస్తుంది.", step3_title: "వినండి మరియు నేర్చుకోండి", step3_body: "ప్రతిస్పందనను గట్టిగా వినండి, ఇది అందరికీ సమాచారాన్ని అందుబాటులోకి తెస్తుంది.",
+                testimonials_title: "రైతులచే విశ్వసించబడింది", testimonial1_text: "\"కిసాన్ మిత్ర యొక్క చిత్ర విశ్లేషణ నా వరి పంటపై ఆకు మచ్చను తక్షణమే గుర్తించింది. నా పంటను కాపాడింది!\"", testimonial1_author: "- ఎ. వర్గీస్, కేరళ",
+                api_error: "క్షమించండి, కనెక్ట్ చేయడంలో నాకు సమస్య ఉంది. దయచేసి API కీని తనిఖీ చేయండి లేదా తర్వాత మళ్లీ ప్రయత్నించండి.",
+                weather_loading: "వాతావరణ డేటా లోడ్ అవుతోంది...",
+                modal_weather_title: "ప్రత్యక్ష వాతావరణ సూచన", modal_weather_body: "మీ వ్యవసాయ కార్యకలాపాలను ప్లాన్ చేయడంలో సహాయపడటానికి, ఉష్ణోగ్రత, పరిస్థితులు మరియు తేమతో సహా మీ ప్రదేశం కోసం నిజ-సమయ వాతావరణ నవీకరణలను పొందండి.", modal_weather_body_short: "మీ కార్యకలాపాలను ప్లాన్ చేయడానికి మీ ప్రదేశం కోసం నిజ-సమయ వాతావరణ నవీకరణలను పొందండి.",
+                modal_calendar_title: "పంట క్యాలెండర్", modal_calendar_body: "మా స్మార్ట్ క్యాలెండర్ మీ పంట, ప్రదేశం మరియు స్థానిక వాతావరణ నమూనాల ఆధారంగా వ్యక్తిగతీకరించిన విత్తడం, నీటిపారుదల మరియు కోత షెడ్యూల్‌లను అందిస్తుంది.", modal_calendar_body_short: "మీ ప్రదేశం మరియు పంట కోసం వ్యక్తిగతీకరించిన విత్తనాలు మరియు కోత షెడ్యూల్‌లను పొందండి.",
+                modal_community_title: "కమ్యూనిటీ మద్దతు", modal_community_body: "అనుభవజ్ఞులైన రైతులు మరియు వ్యవసాయ నిపుణుల నెట్‌వర్క్‌తో కనెక్ట్ అవ్వండి. ప్రశ్నలు అడగండి, మీ విజయాలను పంచుకోండి మరియు విశ్వసనీయ సలహాలను పొందండి.", modal_community_body_short: "జ్ఞానాన్ని పంచుకోవడానికి మరియు సమస్యలను పరిష్కరించడానికి తోటి రైతులు మరియు నిపుణులతో కనెక్ట్ అవ్వండి.",
+                modal_schemes_title: "ప్రభుత్వ పథకాలు", modal_schemes_body: "రైతులకు అందుబాటులో ఉన్న తాజా ప్రభుత్వ పథకాలు, సబ్సిడీలు మరియు ఆర్థిక సహాయం గురించి సమాచారం తెలుసుకోండి. మేము సమాచారాన్ని సులభతరం చేస్తాము, తద్వారా మీరు సులభంగా అర్థం చేసుకోవచ్చు మరియు ప్రయోజనాల కోసం దరఖాస్తు చేసుకోవచ్చు.", modal_schemes_body_short: "తాజా ప్రభుత్వ సబ్సిడీలు, రుణాలు మరియు సహాయ కార్యక్రమాలపై నవీకరించబడండి.",
+                footer_kerala: "కేరళ ప్రభుత్వం కోసం ఒక డిజిటల్ చొరవ", footer_hexa: "ఒక ఉత్పత్తి"
+            },
+            ta: {
+                login_btn_text: "உள்நுழைய",
+                guest_login_btn: "விருந்தினராக உள்நுழையவும்",
+                lang_select_title: "உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்", lang_select_subtitle: "தொடர, உங்கள் விருப்பமான மொழியைத் தேர்ந்தெடுக்கவும்.",
+                login_title: "கிசான் மித்ராவுக்கு வரவேற்கிறோம்", login_subtitle: "உங்கள் தனிப்பட்ட AI விவசாய உதவியாளர்.", login_email_placeholder: "மின்னஞ்சல் அல்லது தொலைபேசி எண்", login_password_placeholder: "கடவுச்சொல்", login_btn_text: "உள்நுழைய",
+                app_title: "கிசான் மித்ரா", app_subtitle: "உங்கள் விவசாய துணை விமானி", lang_btn: "மொழி",
+                nav_ai_chat: "AI அரட்டை", nav_features: "அம்சங்கள்", nav_how_it_works: "இது எப்படி வேலை செய்கிறது", nav_testimonials: "பாராட்டுரைகள்",
+                chat_placeholder: "ஒரு பயிர் பற்றி கேட்கவும் அல்லது ஒரு படத்தை பதிவேற்றவும்...", initial_greeting: "வணக்கம்! நான் உங்களுக்கு எப்படி உதவ முடியும்? நீங்கள் ஒரு கேள்வியைக் கேட்கலாம் அல்லது பகுப்பாய்விற்காக ஒரு படத்தை பதிவேற்றலாம்.",
+                features_title: "அனைத்தும் அடங்கிய விவசாயக் கருவித்தொகுப்பு", features_subtitle: "வானிலை முன்னறிவிப்புகள் முதல் அரசாங்கத் திட்டங்கள் வரை, உங்களுக்குத் தேவையான அனைத்து தகவல்களையும் ஒரே இடத்தில் பெறுங்கள்.",
+                how_it_works_title: "ஸ்மார்ட் விவசாயத்திற்கான எளிய படிகள்", step1_title: "கேட்கவும் அல்லது பதிவேற்றவும்", step1_body: "ஒரு வினவலைத் தட்டச்சு செய்யவும், பேசவும், அல்லது உங்கள் பயிரின் ஒரு படத்தைப் பதிவேற்றவும்.", step2_title: "உடனடி AI ஆலோசனையைப் பெறுங்கள்", step2_body: "எங்கள் சக்திவாய்ந்த AI உங்கள் உள்ளீட்டை பகுப்பாய்வு செய்து, செயல்படக்கூடிய பதில்களை வழங்குகிறது.", step3_title: "கேட்டு கற்றுக்கொள்ளுங்கள்", step3_body: "பதிலை உரக்கக் கேளுங்கள், இது அனைவருக்கும் தகவலை அணுகக்கூடியதாக ஆக்குகிறது.",
+                testimonials_title: "விவசாயிகளால் நம்பப்படுகிறது", testimonial1_text: "\"கிசான் மித்ராவின் படப் பகுப்பாய்வு எனது நெற் பயிரில் இலைக்கருகல் நோயை உடனடியாகக் கண்டறிந்தது. எனது அறுவடையைக் காப்பாற்றியது!\"", testimonial1_author: "- ஏ. வர்கீஸ், கேரளா",
+                api_error: "மன்னிக்கவும், இணைப்பதில் சிக்கல் உள்ளது. தயவுசெய்து API விசையைச் சரிபார்க்கவும் அல்லது பின்னர் மீண்டும் முயற்சிக்கவும்.",
+                weather_loading: "வானிலை தரவு ஏற்றப்படுகிறது...",
+                modal_weather_title: "நேரடி வானிலை முன்னறிவிப்பு", modal_weather_body: "உங்கள் விவசாய நடவடிக்கைகளைத் திட்டமிட உதவ, வெப்பநிலை, நிலைமைகள் மற்றும் ஈரப்பதம் உள்ளிட்ட உங்கள் இருப்பிடத்திற்கான நிகழ்நேர வானிலை புதுப்பிப்புகளைப் பெறுங்கள்.", modal_weather_body_short: "உங்கள் செயல்பாடுகளைத் திட்டமிட உங்கள் இருப்பிடத்திற்கான நிகழ்நேர வானிலை புதுப்பிப்புகளைப் பெறுங்கள்.",
+                modal_calendar_title: "பயிர் நாட்காட்டி", modal_calendar_body: "எங்கள் ஸ்மார்ட் நாட்காட்டி உங்கள் பயிர், இருப்பிடம் மற்றும் உள்ளூர் வானிலை முறைகளின் அடிப்படையில் தனிப்பயனாக்கப்பட்ட விதைப்பு, நீர்ப்பாசனம் மற்றும் அறுவடை அட்டவணைகளை வழங்குகிறது.", modal_calendar_body_short: "உங்கள் இருப்பிடம் மற்றும் பயிர்க்கான தனிப்பயனாக்கப்பட்ட விதைப்பு மற்றும் அறுவடை அட்டவணைகளைப் பெறுங்கள்.",
+                modal_community_title: "சமூக ஆதரவு", modal_community_body: "அனுபவம் வாய்ந்த விவசாயிகள் மற்றும் விவசாய நிபுணர்களின் ஒரு நெட்வொர்க்குடன் இணையுங்கள். கேள்விகளைக் கேளுங்கள், உங்கள் வெற்றிகளைப் பகிர்ந்து கொள்ளுங்கள், மற்றும் நம்பகமான ஆலோசனையைப் பெறுங்கள்.", modal_community_body_short: "அறிவைப் பகிர்ந்து கொள்ளவும், சிக்கல்களைத் தீர்க்கவும் சக விவசாயிகள் மற்றும் நிபுணர்களுடன் இணையுங்கள்.",
+                modal_schemes_title: "அரசு திட்டங்கள்", modal_schemes_body: "விவசாயிகளுக்குக் கிடைக்கும் சமீபத்திய அரசாங்கத் திட்டங்கள், மானியங்கள் மற்றும் நிதி உதவிகள் குறித்துத் தகவலுடன் இருங்கள். நாங்கள் தகவலை எளிதாக்குகிறோம், இதன் மூலம் நீங்கள் எளிதாகப் புரிந்துகொண்டு பலன்களுக்கு விண்ணப்பிக்கலாம்.", modal_schemes_body_short: "சமீபத்திய அரசாங்க மானியங்கள், கடன்கள் மற்றும் ஆதரவுத் திட்டங்கள் குறித்துப் புதுப்பித்த நிலையில் இருங்கள்.",
+                footer_kerala: "கேரள அரசுக்கான ஒரு டிஜிட்டல் முயற்சி", footer_hexa: "ஒரு தயாரிப்பு"
+            }
+        };
+        let currentLanguage = 'en';
+        let voices = [];
+
+        // --- FUNCTIONS ---
+        const setLanguage = (lang) => {
+            currentLanguage = lang;
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-i18n-key]').forEach(el => {
+                const key = el.dataset.i18nKey;
+                const translation = (translations[lang] && translations[lang][key]) ? translations[lang][key] : translations['en'][key];
+                if(el) el.textContent = translation;
+            });
+            document.getElementById('guest-login-btn').textContent = translations[currentLanguage].guest_login_btn;
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.dataset.i18nPlaceholder;
+                const translation = (translations[lang] && translations[lang][key]) ? translations[lang][key] : translations['en'][key];
+                if(el) el.placeholder = translation;
+            });
+        };
+        
+        const addMessage = (sender, text, imageUrl = null) => {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            if (imageUrl) {
+                const img = document.createElement('img');
+                img.src = imageUrl;
+                messageDiv.appendChild(img);
+            }
+            if(text) {
+                // Use marked.js to convert Markdown to HTML
+                const textNode = document.createElement('p');
+                textNode.innerHTML = marked.parse(text); // THIS IS THE KEY FIX
+                messageDiv.appendChild(textNode);
+            }
+            messagesArea.appendChild(messageDiv);
+            messagesArea.scrollTop = messagesArea.scrollHeight;
+        };
+
+        const showTypingIndicator = () => {
+            if(document.getElementById('typing-indicator')) return;
+            const typingDiv = document.createElement('div');
+            typingDiv.id = 'typing-indicator';
+            typingDiv.className = 'message bot';
+            typingDiv.innerHTML = `<div class="typing-indicator"><span></span><span></span><span></span></div>`;
+            messagesArea.appendChild(typingDiv);
+            messagesArea.scrollTop = messagesArea.scrollHeight;
+        };
+
+        const hideTypingIndicator = () => {
+            const indicator = document.getElementById('typing-indicator');
+            if (indicator) {
+                indicator.remove();
+            }
+        };
+
+        const speakText = (text) => {
+            speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+
+            utterance.lang = currentLanguage;
+            
+            // Find the best available voice for the current language
+            const voices = speechSynthesis.getVoices();
+            const preferredVoice = voices.find(voice => voice.lang.startsWith(currentLanguage));
+            
+            if (preferredVoice) {
+                utterance.voice = preferredVoice;
+                console.log(`Using voice: ${preferredVoice.name} for language: ${currentLanguage}`);
+            } else {
+                console.warn(`No voice found for language '${currentLanguage}'. Using default.`);
+            }
+            
+            speechSynthesis.speak(utterance);
+        };
+
+        const loadVoices = () => { voices = speechSynthesis.getVoices(); };
+
+        const getAIResponse = async (query, imageBase64 = null) => {
+            // FIX: Add a prompt to explicitly ask for a reply in the user's language
+            const languagePrompt = `Please reply only in ${currentLanguage}. If you cannot, please explain why in a single short sentence in the same language.`;
+            
+            let parts = [];
+            if(imageBase64){
+                parts.push({
+                    inline_data: {
+                        mime_type: 'image/jpeg',
+                        data: imageBase64.split(',')[1]
+                    }
+                });
+            }
+            
+            // FIX: Prepend the language prompt to the user's query
+            parts.push({ text: `${languagePrompt}\n\n${query}` });
+            
+            const contents = [{ role: "user", parts }];
+
+            try {
+                const response = await fetch(GEMINI_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents })
+                });
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    console.error("AI API Error Details:", errorData);
+                    throw new Error(errorData.error?.message || `HTTP error! status: ${response.status}`);
+                }
+                const data = await response.json();
+                const responseText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!responseText) {
+                    throw new Error("Empty response from AI.");
+                }
+                return responseText;
+            } catch (error) {
+                console.error("AI API Error:", error);
+                return translations[currentLanguage].api_error;
+            }
+        };
+
+        // In index.html, add this new function below the getAIResponse function
+const analyzeImageForPestAndDisease = async (imageBase64) => {
+    // This is an example for Roboflow's API. The actual URL and format may vary.
+    const ROBOTFLOW_API_KEY = '42257d08-5978-4768-81a8-80ca814e5a00';
+    const ROBOTFLOW_MODEL = 'YOUR_MODEL_ENDPOINT/VERSION'; 
+    const url = `https://serverless.roboflow.com/${ROBOTFLOW_MODEL}?api_key=${ROBOTFLOW_API_KEY}`;
+
+    try {
+        const response = await fetch(url, {
+            method: 'POST',
+            body: imageBase64,
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            }
+        });
+        if (!response.ok) {
+            throw new Error(`Error from Roboflow API: ${response.statusText}`);
+        }
+        const data = await response.json();
+        
+        // Process the API response to generate a user-friendly message
+        if (data.predictions && data.predictions.length > 0) {
+            let diagnosis = "Based on the image, I've detected the following issues:\n\n";
+            data.predictions.forEach(prediction => {
+                diagnosis += `- **${prediction.class}** with ${Math.round(prediction.confidence * 100)}% confidence.\n`;
+            });
+            diagnosis += "\nI recommend consulting a local agricultural expert for a detailed solution.";
+            return diagnosis;
+        } else {
+            return "No diseases or pests were detected in the image. Your crop looks healthy!";
+        }
+
+    } catch (error) {
+        console.error("Image analysis failed:", error);
+        return "Sorry, I could not analyze the image. Please try again later.";
+    }
+};
+        
+        // In index.html, find the handleSend function and replace it with this entire block
+const handleSend = async (text, imageBase64 = null, shouldSpeak = false) => {
+    const userInput = text.trim();
+    if (!userInput && !imageBase64) return;
+    
+    addMessage('user', userInput, imageBase64);
+    chatInput.value = '';
+    chatInput.disabled = true;
+    sendBtn.disabled = true;
+    voiceBtn.disabled = true;
+    imageBtn.disabled = true;
+
+    showTypingIndicator();
+    
+    let botResponse;
+    if (imageBase64) {
+        // Use the specialized function for image analysis
+        botResponse = await analyzeImageForPestAndDisease(imageBase64);
+    } else {
+        // For text queries, use the general AI model
+        const prompt = userInput || "Analyze this image of a crop and provide farming advice. Identify the plant, check for any diseases, and suggest solutions if needed.";
+        botResponse = await getAIResponse(prompt, imageBase64);
+    }
+    
+    hideTypingIndicator();
+    addMessage('bot', botResponse);
+    
+    if (shouldSpeak) {
+        speakText(botResponse);
+    }
+
+    chatInput.disabled = false;
+    sendBtn.disabled = false;
+    voiceBtn.disabled = false;
+    imageBtn.disabled = false;
+    chatInput.focus();
+};
+
+        // --- EVENT LISTENERS ---
+        document.querySelectorAll('.language-select-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                setLanguage(btn.dataset.lang);
+                if (mainApp.style.display !== 'flex') {
+                    langSelectionModal.style.display = 'none';
+                    loginPage.style.display = 'flex';
+                }
+            });
+        });
+
+        emailInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); passwordInput.focus(); }
+        });
+        passwordInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); loginBtn.click(); }
+        });
+        showSignupLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginForm.style.display = 'none';
+            signupForm.style.display = 'block';
+            formTitle.textContent = 'Create Your Account';
+            formSubtitle.textContent = 'Get started with Kisan Mitra today.';
+            toggleFormText.innerHTML = `Already have an account? <a href="#" id="show-login-link" style="color: var(--primary-green); font-weight: 600;">Login</a>`;
+
+            document.getElementById('show-login-link').addEventListener('click', (e) => {
+                e.preventDefault();
+                loginForm.style.display = 'block';
+                signupForm.style.display = 'none';
+                formTitle.textContent = translations[currentLanguage]['login_title'];
+                formSubtitle.textContent = translations[currentLanguage]['login_subtitle'];
+                toggleFormText.innerHTML = `Don't have an account? <a href="#" id="show-signup-link" style="color: var(--primary-green); font-weight: 600;">Sign Up</a>`;
+                document.getElementById('show-signup-link').addEventListener('click', showSignupLink.click);
+            });
+        });
+
+        signupBtn.addEventListener('click', () => {
+            alert("Account created successfully! Please log in.");
+            loginForm.style.display = 'block';
+            signupForm.style.display = 'none';
+            formTitle.textContent = translations[currentLanguage]['login_title'];
+            formSubtitle.textContent = translations[currentLanguage]['login_subtitle'];
+            toggleFormText.innerHTML = `Don't have an account? <a href="#" id="show-signup-link" style="color: var(--primary-green); font-weight: 600;">Sign Up</a>`;
+            document.getElementById('show-signup-link').addEventListener('click', showSignupLink.click);
+        });
+        loginBtn.addEventListener('click', () => {
+            loginPage.style.display = 'none';
+            mainApp.style.display = 'flex';
+            location.hash = 'app';
+            addMessage('bot', translations[currentLanguage].initial_greeting);
+        });
+
+        guestLoginBtn.addEventListener('click', () => {
+        loginPage.style.display = 'none';
+        mainApp.style.display = 'flex';
+        location.hash = 'app';
+        addMessage('bot', translations[currentLanguage].initial_greeting);
+    });
+
+        imageBtn.addEventListener('click', () => imageUploadInput.click());
+        imageUploadInput.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                const imageBase64 = reader.result;
+                handleSend(chatInput.value, imageBase64, false);
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // New Camera Functionality
+const cameraModal = document.getElementById('camera-modal');
+const cameraBtn = document.getElementById('camera-btn');
+const closeCameraBtn = cameraModal.querySelector('.modal-close-btn');
+const cameraStream = document.getElementById('camera-stream');
+const capturePhotoBtn = document.getElementById('capture-photo-btn');
+const cameraCanvas = document.getElementById('camera-canvas');
+let stream; // Variable to hold the camera stream
+
+// Event listener to open the camera modal
+cameraBtn.addEventListener('click', () => {
+    cameraModal.classList.add('show');
+    startCamera();
+});
+
+// Event listener to close the camera modal
+closeCameraBtn.addEventListener('click', () => {
+    cameraModal.classList.remove('show');
+    stopCamera();
+});
+
+// Function to start the camera stream
+const startCamera = async () => {
+    try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        cameraStream.srcObject = stream;
+        cameraStream.style.display = 'block';
+    } catch (err) {
+        console.error("Error accessing the camera:", err);
+        alert("Unable to access your camera. Please ensure you have granted permissions.");
+        cameraModal.classList.remove('show');
+    }
+};
+
+// Function to stop the camera stream
+const stopCamera = () => {
+    if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+        cameraStream.srcObject = null;
+        cameraStream.style.display = 'none';
+    }
+};
+
+// Event listener to capture the photo
+capturePhotoBtn.addEventListener('click', () => {
+    const context = cameraCanvas.getContext('2d');
+    cameraCanvas.width = cameraStream.videoWidth;
+    cameraCanvas.height = cameraStream.videoHeight;
+    context.drawImage(cameraStream, 0, 0, cameraCanvas.width, cameraCanvas.height);
+    const imageDataUrl = cameraCanvas.toDataURL('image/jpeg');
+    
+    // Stop the camera and hide the modal
+    stopCamera();
+    cameraModal.classList.remove('show');
+
+    // Pass the captured image data to the existing handleSend function
+    handleSend(chatInput.value, imageDataUrl, false);
+});
+
+        sendBtn.addEventListener('click', () => handleSend(chatInput.value, null, false));
+        chatInput.addEventListener('keypress', (e) => e.key === 'Enter' && handleSend(chatInput.value, null, false));
+        
+        voiceBtn.addEventListener('click', () => {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                alert("Speech recognition is not supported in this browser.");
+                return;
+            }
+            const recognition = new SpeechRecognition();
+            recognition.lang = currentLanguage;
+            recognition.start();
+            recognition.onresult = (event) => {
+                chatInput.value = event.results[0][0].transcript;
+                handleSend(chatInput.value, null, true);
+            };
+            recognition.onerror = (event) => {
+                console.error("Speech recognition error", event.error);
+            };
+        });
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) { backToTopBtn.classList.add('show'); }
+            else { backToTopBtn.classList.remove('show'); }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const modalType = card.dataset.modal;
+                if(modalType) openFeatureModal(modalType);
+            });
+        });
+
+        featureModal.querySelector('.modal-close-btn').addEventListener('click', () => featureModal.classList.remove('show'));
+        featureModal.addEventListener('click', (e) => {
+            if(e.target === featureModal) featureModal.classList.remove('show');
+        });
+
+        hamburgerBtn.addEventListener('click', () => navbarLinks.classList.toggle('active'));
+
+        langDropdownBtn.addEventListener('click', () => {
+            langOptions.style.display = langOptions.style.display === 'block' ? 'none' : 'block';
+        });
+        
+        langOptions.addEventListener('click', (e) => {
+            if (e.target.tagName === 'BUTTON') {
+                setLanguage(e.target.dataset.lang);
+                langOptions.style.display = 'none';
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!langDropdownBtn.contains(e.target) && !langOptions.contains(e.target)) {
+                langOptions.style.display = 'none';
+            }
+        });
+
+        // --- INITIALIZATION ---
+        function isElementInViewport(el) {
+            const rect = el.getBoundingClientRect();
+            return (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+            );
+        }
+
+        function revealVisibleElements() {
+            document.querySelectorAll('.hidden').forEach((el) => {
+                if (isElementInViewport(el)) {
+                    el.classList.add('visible');
+                    observer.unobserve(el);
+                }
+            });
+        }
+
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted) {
+                revealVisibleElements();
+            }
+        });
+        speechSynthesis.onvoiceschanged = loadVoices;
+        loadVoices();
+
+        document.querySelectorAll('.navbar-links a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+                if(navbarLinks.classList.contains('active')) navbarLinks.classList.remove('active');
+            });
+        });
+
+        const scrollToSection = (hash) => {
+            const targetElement = document.querySelector(hash);
+            if (targetElement) {
+                targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        };
+
+        if (window.location.hash) {
+            scrollToSection(window.location.hash);
+        }
+
+        revealVisibleElements();
+    });
+</script>
+</body>
+</html>
